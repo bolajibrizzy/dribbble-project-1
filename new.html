@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fashion Store — Order Clothes</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#e84e9a;
+      --muted:#6b6b6b;
+      --card-radius:16px;
+    }
+    body{
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #fafafa;
+      color:#111;
+      padding-bottom:60px;
+    }
+
+    /* Hero */
+    .hero{
+      background: linear-gradient(180deg, #fff 0%, #fff 60%, #f7f7fb 100%);
+      padding:48px 0;
+    }
+    .hero .tag{
+      display:inline-block;
+      background:#fff;
+      padding:6px 12px;
+      border-radius:999px;
+      box-shadow:0 6px 18px rgba(18,10,52,0.06);
+      font-weight:600;
+      margin-bottom:12px;
+      color:var(--accent);
+    }
+    .hero h1{
+      font-size:2.25rem;
+      line-height:1.05;
+      margin-bottom:12px;
+      font-weight:700;
+    }
+    .hero p.lead{
+      color:var(--muted);
+      max-width:720px;
+    }
+
+    /* Filter bar */
+    .filter-bar{
+      padding:22px 0;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .category-pill{
+      padding:10px 18px;
+      border-radius:999px;
+      background:transparent;
+      border:0;
+      font-weight:600;
+      color:#222;
+    }
+    .category-pill.active{
+      background:#fff;
+      box-shadow:0 6px 20px rgba(18,10,52,0.06);
+    }
+
+    /* Product cards */
+    .product-card{
+      border-radius:var(--card-radius);
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 10px 30px rgba(15,10,40,0.04);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .product-card:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(15,10,40,0.08); }
+    .product-card .img-wrap{
+      width:100%;
+      aspect-ratio: 4 / 5;
+      overflow:hidden;
+      background:#f3f3f6;
+    }
+    .product-card img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .price { font-weight:700; color:#111; }
+    .muted { color:var(--muted); font-size:0.95rem; }
+
+    /* Action row */
+    .card-actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      margin-top:10px;
+    }
+
+    /* Cart button */
+    .cart-btn{
+      background:var(--accent);
+      color:#fff;
+      border-radius:999px;
+      padding:10px 16px;
+      border:0;
+      font-weight:700;
+    }
+
+    /* Footer spacing for mobile */
+    footer { margin-top:48px; padding:24px 0; color:var(--muted); }
+
+    @media (min-width: 1200px){
+      .hero h1{ font-size:3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-transparent px-3 px-md-5 pt-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Fashion</a>
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-secondary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#cartModal">
+          🛒 <span class="badge bg-white text-dark ms-2">3</span>
+        </button>
+        <button class="btn btn-outline-secondary btn-sm">Sign in</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-6">
+          <span class="tag">New Drop</span>
+          <h1>Modern Styles — Curated For You</h1>
+          <p class="lead">Shop the latest seasonal collection. High-quality fabrics, ethically sourced — designed for everyday elegance. Order now with fast shipping and easy returns.</p>
+
+          <div class="mt-4 d-flex gap-2 flex-wrap">
+            <a href="#products" class="btn btn-primary btn-lg" style="background:var(--accent); border:0;">Shop Collection</a>
+            <a href="#categories" class="btn btn-outline-secondary btn-lg">Explore Categories</a>
+          </div>
+        </div>
+
+        <div class="col-lg-6 d-none d-md-block">
+          <!-- Demo hero image (replace with AI generated image) -->
+          <div style="border-radius:18px; overflow:hidden; box-shadow:0 20px 50px rgba(20,10,40,0.06);">
+            <img src="https://images.unsplash.com/photo-1520975681914-3d7f4c9a4d5d?q=80&w=1400&auto=format&fit=crop" alt="Hero fashion" style="width:100%; height:420px; object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <section class="container">
+    <div class="filter-bar">
+      <div class="dropdown">
+        <button class="btn btn-light rounded-pill" type="button" data-bs-toggle="dropdown" aria-expanded="false">Sort: Popular</button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">Popular</a></li>
+          <li><a class="dropdown-item" href="#">Newest</a></li>
+          <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+        </ul>
+      </div>
+
+      <div id="categories" class="d-flex flex-wrap gap-2">
+        <button class="category-pill active">All</button>
+        <button class="category-pill">Tops</button>
+        <button class="category-pill">Dresses</button>
+        <button class="category-pill">Outerwear</button>
+        <button class="category-pill">Bottoms</button>
+        <button class="category-pill">Accessories</button>
+      </div>
+
+      <div class="ms-auto">
+        <button class="btn btn-light rounded-pill" data-bs-toggle="collapse" data-bs-target="#filterPanel" aria-expanded="false">
+          ⚙ Filters
+        </button>
+      </div>
+    </div>
+
+    <div id="filterPanel" class="collapse mb-4">
+      <div class="card card-body">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label">Size</label>
+            <select class="form-select">
+              <option>All</option><option>S</option><option>M</option><option>L</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Color</label>
+            <select class="form-select">
+              <option>All</option><option>Black</option><option>White</option><option>Pink</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Price</label>
+            <select class="form-select">
+              <option>Any</option><option>$0–$50</option><option>$50–$150</option>
+            </select>
+          </div>
+          <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-outline-secondary w-100">Apply Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS GRID -->
+  <section id="products" class="container mt-3">
+    <div class="row g-4">
+      <!-- Product loop: duplicate card blocks for demo -->
+      <!-- Product 1 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card p-3">
+          <div class="img-wrap rounded-3">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" alt="Product 1">
+          </div>
+          <div class="mt-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="muted">Classic Tee</div>
+                <div class="price">$39</div>
+              </div>
+              <div class="text-end">
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="Classic Tee" data-price="$39" data-img="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop">Quick view</button>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <select class="form-select form-select-sm" style="width:110px;">
+                <option>S</option><option>M</option><option>L</option>
+              </select>
+              <button class="btn cart-btn ms-auto btn-sm" data-bs-toggle="modal" data-bs-target="#cartModal">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card p-3">
+          <div class="img-wrap rounded-3">
+            <img src="https://images.unsplash.com/photo-1520975698512-4f0a2f2a7b65?q=80&w=800&auto=format&fit=crop" alt="Product 2">
+          </div>
+          <div class="mt-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="muted">Silk Dress</div>
+                <div class="price">$129</div>
+              </div>
+              <div>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="Silk Dress" data-price="$129" data-img="https://images.unsplash.com/photo-1520975698512-4f0a2f2a7b65?q=80&w=800&auto=format&fit=crop">Quick view</button>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <select class="form-select form-select-sm" style="width:110px;">
+                <option>XS</option><option>S</option><option>M</option>
+              </select>
+              <button class="btn cart-btn ms-auto btn-sm" data-bs-toggle="modal" data-bs-target="#cartModal">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card p-3">
+          <div class="img-wrap rounded-3">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop" alt="Product 3">
+          </div>
+          <div class="mt-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="muted">Casual Jacket</div>
+                <div class="price">$199</div>
+              </div>
+              <div>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="Casual Jacket" data-price="$199" data-img="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop">Quick view</button>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <select class="form-select form-select-sm" style="width:110px;">
+                <option>M</option><option>L</option><option>XL</option>
+              </select>
+              <button class="btn cart-btn ms-auto btn-sm" data-bs-toggle="modal" data-bs-target="#cartModal">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card p-3">
+          <div class="img-wrap rounded-3">
+            <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=800&auto=format&fit=crop" alt="Product 4">
+          </div>
+          <div class="mt-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="muted">Summer Skirt</div>
+                <div class="price">$79</div>
+              </div>
+              <div>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-product="Summer Skirt" data-price="$79" data-img="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=800&auto=format&fit=crop">Quick view</button>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <select class="form-select form-select-sm" style="width:110px;">
+                <option>S</option><option>M</option><option>L</option>
+              </select>
+              <button class="btn cart-btn ms-auto btn-sm" data-bs-toggle="modal" data-bs-target="#cartModal">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- You can duplicate more product cards here for a full catalog -->
+    </div>
+  </section>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-md-6">
+              <img id="quickViewImg" src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" alt="product" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="col-md-6 p-4">
+              <h5 id="quickViewTitle">Product Name</h5>
+              <p class="price" id="quickViewPrice">$0</p>
+              <p class="muted">High quality materials, made with care and sustainable sources. Free returns within 30 days.</p>
+              <div class="mb-3">
+                <label class="form-label small">Size</label>
+                <select class="form-select w-50">
+                  <option>S</option><option>M</option><option>L</option>
+                </select>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn cart-btn">Add to Cart</button>
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART MODAL (used as drawer) -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-end modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Your Cart</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-unstyled">
+            <li class="d-flex align-items-center mb-3">
+              <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=200&auto=format&fit=crop" alt="" width="72" class="rounded-2 me-3">
+              <div>
+                <div class="fw-semibold">Classic Tee</div>
+                <div class="muted">S · 1 ×</div>
+              </div>
+              <div class="ms-auto fw-bold">$39</div>
+            </li>
+
+            <li class="d-flex align-items-center mb-3">
+              <img src="https://images.unsplash.com/photo-1520975698512-4f0a2f2a7b65?q=80&w=200&auto=format&fit=crop" alt="" width="72" class="rounded-2 me-3">
+              <div>
+                <div class="fw-semibold">Silk Dress</div>
+                <div class="muted">M · 1 ×</div>
+              </div>
+              <div class="ms-auto fw-bold">$129</div>
+            </li>
+          </ul>
+
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="muted">Subtotal</div>
+            <div class="fw-bold">$168</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary w-100" style="background:var(--accent); border:0;">Checkout — $168</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container text-center">
+    <small>© 2025 Fashion Demo · Built with Bootstrap</small>
+  </footer>
+
+  <!-- Bootstrap JS (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Small interactive bits using Bootstrap data attributes:
+       Quick view modal is populated below using minimal JS to copy attributes.
+       (If you prefer 100% no-JS user experience, remove the small script and use static modals.)
+  -->
+  <script>
+    // Minimal script to populate quick view modal from data attributes (keeps page user-friendly).
+    // This is small, unobtrusive, and only for demo purposes.
+    document.addEventListener('DOMContentLoaded', () => {
+      const quickViewModal = document.getElementById('quickViewModal');
+      quickViewModal.addEventListener('show.bs.modal', (e) => {
+        const btn = e.relatedTarget;
+        if (!btn) return;
+        const prod = btn.getAttribute('data-product') || 'Product';
+        const price = btn.getAttribute('data-price') || '$0';
+        const img = btn.getAttribute('data-img') || '';
+        document.getElementById('quickViewTitle').textContent = prod;
+        document.getElementById('quickViewPrice').textContent = price;
+        if (img) document.getElementById('quickViewImg').src = img;
+      });
+    });
+  </script>
+</body>
+</html>

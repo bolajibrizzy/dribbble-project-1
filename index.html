@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dribbble.com</title>
+    <link rel="shortcut icon" href="icons/dribble logo.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+
+      .signin-btn:hover{
+        background-color: #000;
+        color: white;
+      }
+        
+        .btn-dark-purple {
+            background-color: #17102C; 
+            color: #fff;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 10px; 
+            border: none;
+        }
+
+        
+        .btn-log-in {
+            background-color: #17102C;
+            border-radius: 0 10px 10px 0; 
+            height: 100%; 
+        }
+        
+        /* The main logo text */
+        .navbar-brand-dribbble {
+            font-family: Arial, sans-serif; 
+            font-size: 2rem;
+            font-weight: 900;
+            color: #000;
+        }
+
+        .paragragh-nav{
+            font-size: 12px;
+        }
+
+
+
+
+
+
+
+
+
+
+        .hero-title{
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #1c1c1c;
+    }
+
+    .hero-subtext{
+      font-size: 19px;
+      color: #555;
+      max-width: 580px;
+    }
+
+    /* Tabs (Shots / Designers / Services) */
+    .hero-tabs button{
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 50px;
+      font-weight: 500;
+      color: #4d4d4d;
+    }
+
+    .hero-tabs .active-tab{
+      background: #1d1b25;
+      color: #fff;
+    }
+
+    /* Search box */
+    .search-bar{
+      background: #f2f2f2;
+      border-radius: 50px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-bar input{
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 17px;
+      outline: none;
+    }
+
+    .search-btn{
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: #e64389;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    
+
+    /* Popular tags */
+
+    .tag-title{
+      padding: 5px 10px !important;
+      font-size: 15px;
+      background-color: white;
+      color: #000;
+      
+
+    }
+
+    .video-control:hover{
+      content: url(icons/play.svg);
+    }
+
+  
+    .tag{
+      background: #fff;
+      border: 1px solid #dedede;
+      padding: 5px 10px;
+      border-radius: 50px;
+      font-size: 15px;
+      margin-right: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .tag:hover{
+      border-color: #e64389;
+      color: #e64389;
+    }
+
+    @media(max-width: 768px){
+      .hero-title{
+        font-size: 42px;
+      }
+    }
+
+    .text{
+      text-decoration: none;
+      list-style: none;
+    }
+
+    .nav-link-filter {
+      text-decoration: none;
+      color: #000; 
+    }
+
+    .image-slide:hover .sliding-image{
+      animation-play-state: paused;
+    }
+
+    .sliding-image{
+  animation:right 30s linear infinite reverse;
+}
+
+@keyframes right {
+  from{
+    transform: translateX(-1300px);
+  }
+  to{
+    transform: translateX(0px);
+  }
+}
+
+#cancel:checked ~ .ads{
+  display: none;
+}
+
+
+
+
+
+
+
+
+.hover-card {
+    overflow: hidden; 
+}
+
+
+.my-localized-hover {
+    opacity: 0; 
+    
+    transition: opacity 0.3s ease-in-out; 
+    
+    z-index: 6; 
+}
+
+.hover-card:hover .my-localized-hover {
+    opacity: 1; 
+}
+
+
+.card-img-overlay {
+    z-index: 4;
+}
+
+
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom-0 fixed-top">
+    <div class="container-fluid">
+
+        <a class="navbar-brand navbar-brand-dribbble ms-4" href="index.html"><img src="./images/5953b9ca-ff2e-4734-a71f-c0f23e019c93.svg" alt="" width="100px"></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav ms-5">
+                
+                <li class="nav-item dropdown me-4">
+                    <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Explore
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><img src="icons/e108e358-b361-41ac-8b1f-f203811ac257.svg" alt="">Popular</a></li>
+                        <li><a class="dropdown-item" href="#"><img src="icons/0eb7cef9-6a73-4a84-ad22-64b52399d123.svg" alt="">News and Noteworthy</a></li>
+                        <hr width="80%" class="mx-auto">
+                        <li><a class="dropdown-item" href="#">Product Design</a></li>
+                        <li><a class="dropdown-item" href="#">Web Design</a></li>
+                        <li><a class="dropdown-item" href="#">Animation</a></li>
+                        <li><a class="dropdown-item" href="#">Branding</a></li>
+                        <li><a class="dropdown-item" href="#">illustration</a></li>
+                        <li><a class="dropdown-item" href="#">Mobile</a></li>
+                        <li><a class="dropdown-item" href="#">Typography</a></li>
+                        <li><a class="dropdown-item" href="#">Print</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown me-4">
+                    <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Hire Talent
+                    </a>
+                    <div class="dropdown-menu p-4 shadow border-0" style="max-width: 700px !important; min-width: 600px;">
+                        <div class="row d-flex">
+                            <div class="col-6 d-flex align-items-start">
+                                <img src="./icons/default.svg" alt="" width="20px" class="pt-1">
+                                <div class="ms-2">
+                                <h4 class="fs-5 ">Start a Project Brief</h4>
+                                <p class="paragragh-nav">Get instant talent recommendations</p>
+                                </div>
+                            </div>
+
+                           <div class="col-6 d-flex align-items-start">
+                                <img src="./icons/default (3).svg" alt="" width="20px" class="pt-1">
+                                <div class="">
+                                <h4 class="fs-5 ">Explore Services</h4>
+                                <p class="paragragh-nav">Hire quickly with pre-packaged Services</p>
+                                </div>
+                            </div>
+
+                            <div class="col-6 d-flex align-items-start">
+                                <img src="./icons/default (4).svg" alt="" width="20px" class="pt-1">
+                                <div class="">
+                                <h4 class="fs-5 ">Browse Profile</h4>
+                                <p class="paragragh-nav">Find and message talent directly</p>
+                                </div>
+                            </div>
+
+                            <div class="col-6 d-flex align-items-start">
+                                <img src="./icons/default (2).svg" alt="" width="20px" class="pt-1">
+                                <div class="">
+                                <h4 class="fs-5 ">Post a Full-Time Job</h4>
+                                <p class="paragragh-nav">Reach designers looking for full-time roles</p>
+                                </div>
+                            </div>
+                            <hr>
+
+                            <div class="col-12 d-flex align-items-start">
+                                <img src="./icons/default (1).svg" alt="" width="20px">
+                                <p class="paragragh-nav">Learn more about how hiring works on Dribbble →</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                 <li class="nav-item dropdown me-4">
+                    <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Get Hired
+                    </a>
+                    <div class="dropdown-menu p-4 shadow border-0" style="max-width: 600px !important; min-width: 500px;">
+                        <div class="row d-flex">
+                            <div class="col-6 d-flex align-items-start">
+                                <img src="./icons/new3.svg" alt="" width="20px" class="pt-1">
+                                <div class="ms-2">
+                                <h4 class="fs-5 ">Project Brief</h4>
+                                <p class="paragragh-nav">Browse Open clients project briefs</p>
+                                </div>
+                            </div>
+
+                           <div class="col-6 d-flex align-items-start">
+                                <div class="">
+                                <h4 class="fs-5 ">Upgrade to Pro →</h4>
+                                <h4 class="fs-5">Advertise with Us →</h4>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex align-items-start">
+                                <img src="./icons/new2.svg" alt="" width="20px" class="pt-1">
+                                <div class="">
+                                <h4 class="fs-5 ">Add a Service</h4>
+                                <p class="paragragh-nav">Let clients purchase your services</p>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex align-items-start">
+                                <img src="./icons/new.svg" alt="" width="20px" class="pt-1">
+                                <div class="">
+                                <h4 class="fs-5 ">Full-Time Jobs</h4>
+                                <p class="paragragh-nav">Apply to full-time design roles</p>
+                                </div>
+                            </div>
+                            <hr>
+
+                            <div class="col-12 d-flex align-items-start">
+                                <img src="./icons/default (1).svg" alt="" width="20px">
+                                <p class="paragragh-nav">Learn more about how hiring works on Dribbble →</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown me-4">
+                    <a class="nav-link dropdown-toggle text-dark" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Community
+                    </a>
+                    <div class="dropdown-menu p-4 shadow border-0" style="max-width: 600px !important; min-width: 500px;">
+                        <div class="row d-flex">
+                            <div class="col-12 d-flex align-items-start">
+                                <img src="./icons/blog.svg" alt="" width="20px" class="pt-1">
+                                <div class="ms-2">
+                                <h4 class="fs-5 "><a class="text-decoration-none text-dark" href="blog.html">Blog</a></h4>
+                                <p class="paragragh-nav">Design inspiration, stories, and tips</p>
+                                </div>
+                            </div>
+
+
+                            <div class="col-12 d-flex align-items-start">
+                                <img src="./icons/cup.svg" alt="" width="20px" class="pt-1">
+                                <div class="">
+                                <h4 class="fs-5">Playoffs</h4>
+                                <p class="paragragh-nav">Join creative challenges and show your skills</p>
+                                </div>
+                            </div>
+
+                            <div class="col-12 d-flex align-items-start">
+                                <img src="./icons/question.svg" class="pt-1" alt="" width="20px">
+                                <div class="">
+                                <h4 class="fs-5">Help Center</h4>
+                                <p class="paragragh-nav">Get quick answers and learn how to use Dribbble</p>
+                                </div>
+                            </div>
+                            <hr>
+
+                            <div class="col-12 d-flex align-items-start">
+                                <span>Follow us</span>
+                                <img src="./icons/instagram.svg" alt="" width="20px" class="mx-1">
+                                <img src="./icons/x.svg" alt="" width="20px" class="mx-2">
+                                <img src="./icons/pinterest.svg" alt="" width="20px" class="mx-2">
+                                <img src="./icons/youtube.svg" alt="" width="20px" class="mx-2">
+                                <img src="./icons/tiktok.svg" alt="" width="20px" class="mx-2">
+                                <img src="./icons/thread.svg" alt="" width="20px" class="mx-2">
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                </ul>
+
+            <div class="d-flex align-items-center ms-auto">
+                <a class="text-dark text-decoration-none me-4 fw-bold" href="signup.html">Sign up</a>
+                
+                <button class=" signin-btn btn btn-dark-purple" type="button"><a href="login.html" class="text-decoration-none text-light">Log in</a></button>
+            </div>
+
+        </div>
+
+    </div>
+</nav>
+
+
+
+
+<section class="row container mx-auto h-100 mt-5 pt-5"> 
+<div class="text-center align-items-center text-lg-start col-12 col-lg-6 ">
+
+  <!-- TITLE -->
+  <h1 class="hero-title w-100 mb-4 mx-0" style="font-size: 48px;">
+    Discover the World’s Top Designers
+  </h1>
+
+  <!-- SUBTEXT -->
+  <p class="hero-subtext w-100 mb-2" style="font-size: 14px;">
+    Explore work from the most talented and accomplished designers ready to take on your next project.
+  </p>
+
+  <!-- TABS -->
+  <div class="d-flex gap-3 flex-wrap hero-tabs mb-4">
+    <button class="active-tab">
+      <i class="bi bi-image"></i> Shots
+    </button>
+    <button>
+      <i class="bi bi-person-lines-fill"></i> Designers
+    </button>
+    <button>
+      <i class="bi bi-card-checklist "></i> Services
+    </button>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar mb-4 w-100">
+    <input type="text" placeholder="What type of design are you interested in?">
+    <button class="search-btn">
+      <i class="bi bi-search"></i>
+    </button>
+  </div>
+
+  <!-- POPULAR TAGS -->
+ 
+
+  <div class="d-flex flex-wrap align-items-center justify-content-center">
+    <div class="tag-title">Popular:</div>
+    <div class="tag">dashboard</div>
+    <div class="tag">landing page</div>
+    <div class="tag">e-commerce</div>
+    <div class="tag">logo</div>
+    <div class="tag">card</div>
+    <!-- <div class="tag">icons</div> -->
+  </div>
+  </div>
+
+
+<div class="col-lg-6 d-none d-lg-block">
+<div id="myCarousel" class="carousel slide" data-bs-ride="carousel">
+
+  
+  <!-- <div class="carousel-indicators">
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="3"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="4"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="5"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="6"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="7"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="8"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="9"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="10"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="11"></button>
+  </div> -->
+
+  
+  <div class="carousel-inner rounded-4">
+
+    <div class="carousel-item active position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/CAR.mp4">
+      </video>
+      <div class="video-control position-absolute bg-light p-2 rounded-circle" style="bottom: 10px; left: 10px;">
+        <img src="icons/pause.svg" alt="" >
+      </div>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+          <img src="icons/Benjamin Zehrfeldt.jpg"  alt="" width="25px" class="rounded-circle">
+          <span>Benjamin zehrfeltd</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/ANDRII.mp4">
+      </video>
+      <div class="video-controls position-absolute bg-light p-2 rounded-circle" style="bottom: 10px left 10px;">
+        <img src="icons/pause.svg" alt="">
+      </div>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/andrii pryvedenets.jpg" alt="" width="25px" class="rounded-circle">
+        <span>Andrii Pryvedenets</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/DIGCY.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/digcy.png" alt="" width="25px" class="rounded-circle">
+        <span>Digcy</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/IVAN.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/Ivan Ermakov.jpg" alt="" width="25px" class="rounded-circle">
+        <span>Ivan Ermakov</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/KAT.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/kat manor.jpg" alt="" width="25px" class="rounded-circle">
+        <span>Kat Manor</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/NIKITA.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/Nikita Bauer.png" alt="" width="25px" class="rounded-circle">
+        <span>Nikita Bauer</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/ORIZON.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/orizon.png" alt="" width="25px" class="rounded-circle">
+        <span>Orizon</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/RARE.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/rare r&d.jpg" alt="" width="25px" class="rounded-circle">
+        <span>Rare R&D</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/RHOX.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/rhox.jpg" alt="" width="25px" class="rounded-circle">
+        <span>Rhox</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/STOCK.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/Angelika Ceborska.jpg" alt="" width="25px" class="rounded-circle">
+        <span>Angelika Ceborska</span>
+      </div>
+    </div>
+
+    <div class="carousel-item position-relative">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/VEERLE.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/veerle pieters.png" alt="" width="25px" class="rounded-circle">
+        <span>veerle Pieters</span>
+      </div>
+    </div>
+
+    <div class="carousel-item ">
+      <video class="d-block w-100" autoplay loop muted>
+        <source src="video/WE-GROW.mp4">
+      </video>
+      <div class="video-txt position-absolute bg-light rounded-pill px-2 py-1" style="bottom: 10px; right: 10px;">
+        <img src="icons/we-grow.jpg" alt="" width="25px" class="rounded-circle">
+        <span>We-Grow</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<div class="d-flex p-3 bg-secondary-subtle mx-3 my-2 rounded">
+
+<button type="button" class="btn btn-light position-relative me-2 rounded-pill"><img src="icons/0eb7cef9-6a73-4a84-ad22-64b52399d123.svg" alt="">
+  Hire for Project
+  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+    New
+    <span class="visually-hidden">unread messages</span>
+  </span>
+</button>
+<div class="my-auto">Generate a brief with AI, instantly connect with recommended top talent, and receive proposals within minutes →
+</div>
+</div>
+
+<section class="filter-nav py-3 bg-white border-bottom sticky-filter container-fluid">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex gap-3 align-items-center w-100">
+                    <div class="dropdown">
+                        <button class="btn text-dark text-decoration-none dropdown-toggle"  type="button" data-bs-toggle="dropdown">
+                            Popular
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item text-black bg-secondary-subtle" href="#">Popular</a></li>
+                            <li><a class="dropdown-item text-black bg-none" href="#">New & Noteworthy</a></li>
+                        </ul>
+                    </div>
+                    <div class=".nav-link-filter-group overflow-auto d-none d-lg-flex gap-3" style="min-width: 70%; max-width: 90%;">
+                    <a href="#" class="nav-link-filter active">Discover</a>
+                    <a href="#" class="nav-link-filter">Animation</a>
+                    <a href="#" class="nav-link-filter">Branding</a>
+                    <a href="#" class="nav-link-filter">Illustration</a>
+                    <a href="#" class="nav-link-filter">Mobile</a>
+                    <a href="#" class="nav-link-filter">Print</a>
+                    <a href="#" class="nav-link-filter">Product&nbsp;Design</a>
+                    <a href="#" class="nav-link-filter">Typography</a>
+                    <a href="#" class="nav-link-filter">Web&nbsp;Design</a>
+                    </div>
+                    <img src="images/right-angle.svg" alt="" width="16px" class="my-auto d-none d-lg-block">
+                </div>
+                <button class="btn btn-outline-secondary d-flex my-auto align-items-center">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5z"/>
+                    </svg>
+                    Filters
+                </button>
+            </div>
+            <div class="d-flex w-100 align-items-center justify-content-center">
+                <div class="nav-link-filter-group d-flex d-lg-none gap-3 position-relative" style="width: 100%; min-width: 90%;">
+                    <a href="#" class="nav-link-filter active text">Discover</a>
+                    <a href="#" class="nav-link-filter text">Animation</a>
+                    <a href="#" class="nav-link-filter text">Branding</a>
+                    <a href="#" class="nav-link-filter text">Illustration</a>
+                    <a href="#" class="nav-link-filter text">Mobile</a>
+                    <a href="#" class="nav-link-filter text">Print</a>
+                    <a href="#" class="nav-link-filter text">Product&nbsp;Design</a>
+                    <a href="#" class="nav-link-filter text">Typography</a>
+                    <a href="#" class="nav-link-filter text">Web&nbsp;Design</a>
+                </div>
+                <img src="images/right-angle.svg" alt="" width="16px" class="my-auto d-lg-none position-absolute ps-2 py-1" style="left: 85%; backdrop-filter: blur(4px);">
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="design-grid py-5">
+        <div class="container">
+            <div class="row g-4 my-2">
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/image1.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Air OS Radio</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/1.jpg" alt="" width="20px">Geex
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">98
+        <img src="icons/eye-duotone.png" alt="" width="20px">8.2k
+      </div>
+    </div>
+</div>
+
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/image2.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Startup Branding...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/2.png" alt="" width="20px">Ram
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">246
+        <img src="icons/eye-duotone.png" alt="" width="20px">24.4k
+      </div>
+    </div>
+</div>
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/3rd.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Skiller</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/3.jpg" alt="" width="20px">Type
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">28
+        <img src="icons/eye-duotone.png" alt="" width="20px">4.1k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/image4.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Big wings, Bad eye...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/4.jpg" alt="" width="20px">Muti
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">246
+        <img src="icons/eye-duotone.png" alt="" width="20px">24.4k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/5th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Atoms</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/2.png" alt="" width="20px">Folio
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">36
+        <img src="icons/eye-duotone.png" alt="" width="20px">4.5k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/6th.jpg" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Platform For an A...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/5.png" alt="" width="20px">HALO
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">112
+        <img src="icons/eye-duotone.png" alt="" width="20px">10.4k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/7th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Budapest Travel..</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/6.png" alt="" width="20px">Alex
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">86
+        <img src="icons/eye-duotone.png" alt="" width="20px">11.4k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/8th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Online Game inte...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/7.png" alt="" width="20px">Nixtio
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">163
+        <img src="icons/eye-duotone.png" alt="" width="20px">5.7k
+      </div>
+    </div>
+</div>
+
+
+              
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/Branding.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Design Files</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/Angelika Ceborska.jpg" alt="" width="20px">Pheno
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">60
+        <img src="icons/eye-duotone.png" alt="" width="20px">3.5k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/web design.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Real Estate</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/9.png" alt="" width="20px">After
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">196
+        <img src="icons/eye-duotone.png" alt="" width="20px">4.7k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/12th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Case Study</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/andrii pryvedenets.jpg" alt="" width="20px">tubik
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">24
+        <img src="icons/eye-duotone.png" alt="" width="20px">6.5k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/13th.jpg" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Synopsis</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/1.jpg" alt="" width="20px">Alex
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">16
+        <img src="icons/eye-duotone.png" alt="" width="20px">57k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/14th.jpg" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Dark Mode</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/2.png" alt="" width="20px">Bato
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">163
+        <img src="icons/eye-duotone.png" alt="" width="20px">5.7k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/15th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Landing Page</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/3.jpg" alt="" width="20px">Yuri
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">40
+        <img src="icons/eye-duotone.png" alt="" width="20px">1.1k
+      </div>
+    </div>
+</div>
+
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/16th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Wolf into..</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/4.jpg" alt="" width="20px">Andri
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">52
+        <img src="icons/eye-duotone.png" alt="" width="20px">2.7k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/17th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Game inte...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/5.png" alt="" width="20px">Nixt
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">16
+        <img src="icons/eye-duotone.png" alt="" width="20px">5.6k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/illustration.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Online inte...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/6.png" alt="" width="20px">Renat
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">16
+        <img src="icons/eye-duotone.png" alt="" width="20px">4.7k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/Mobile.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Ppersonal Finance..</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/7.png" alt="" width="20px">Lucian
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">163
+        <img src="icons/eye-duotone.png" alt="" width="20px">5.4k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/3rd.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Colorful Meercat..</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/Benjamin Zehrfeldt.jpg" alt="" width="20px">Gert
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">99
+        <img src="icons/eye-duotone.png" alt="" width="20px">6.6k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/9th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Design Files</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/7.png" alt="" width="20px">Ronas
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">12
+        <img src="icons/eye-duotone.png" alt="" width="20px">5.2k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/8th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">EXLM Responsive</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/digcy.png" alt="" width="20px">Teras
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">72
+        <img src="icons/eye-duotone.png" alt="" width="20px">7.1k
+      </div>
+    </div>
+</div>
+
+
+
+                <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/15th.png" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Fintech Budgetting...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/cup.svg" alt="" width="20px">Muti
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">245
+        <img src="icons/eye-duotone.png" alt="" width="20px">24.7k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/animation.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Online Game inte...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/7.png" alt="" width="20px">Nixtio
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">163
+        <img src="icons/eye-duotone.png" alt="" width="20px">5.7k
+      </div>
+    </div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/14th.jpg" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Online Game inte...</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/arrow.png" alt="" width="20px">Eloqwnt
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">34
+        <img src="icons/eye-duotone.png" alt="" width="20px">6.7k
+      </div>
+    </div>
+</div>
+
+
+
+                 
+
+
+
+                  
+
+
+
+                  
+
+
+
+                  
+
+
+
+                 
+
+
+                 
+
+
+
+                  
+
+
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/Branding.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">yes</h4>
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>   
+    </div>
+
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/9.png" alt="" width="20px">mote
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">92
+        <img src="icons/eye-duotone.png" alt="" width="20px">11k
+      </div>
+    </div>  
+</div>
+
+
+
+
+
+
+
+
+
+
+   <div class="col-lg-3 col-md-4 col-sm-6">
+    <div class="card bg-secondary-subtle hover-card position-relative"> 
+        <img class="card-img" src="images/image9.webp" alt="Title" height="247px"/>
+        <div class="my-localized-hover position-absolute d-flex align-items-center" style="bottom: 1rem; left: 1rem;">
+            <h4 class="text-white me-3 mb-0">Skiller</h4>  
+            <div class="icon-group d-flex">
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px;">
+                    <i class="bi bi-bookmark text-dark fs-5"></i>
+                </button>
+                <button class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i class="bi bi-heart text-dark fs-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center justify-content-evenly">
+      <div>
+        <p><img src="icons/icon1.webp" alt="" width="20px">Emote
+          <button class="border-0 mt-1">Team</button>
+        </p> 
+      </div>
+
+      <div class="mt-1">
+        <img src="icons/love.png" alt="" width="20px">92
+        <img src="icons/eye-duotone.png" alt="" width="20px">11k
+      </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+      
+
+
+            </div>
+            
+           <button class="more-btn btn mx-auto d-block btn-pink  my-2">Sign In For More</button>
+        </div>
+    </section>
+
+
+
+
+
+    <div class="d-flex justify-content-evenly image-slide">
+<figure class="figure">
+  <img src="images/animation.webp" class="figure-img img-fluid rounded w-75 sliding-image" alt="...">
+  <figcaption class="figure-caption sliding-image">Animation</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="images/web design.webp" class="figure-img img-fluid rounded w-75 sliding-image" alt="...">
+  <figcaption class="figure-caption sliding-image">Web Design</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="images/illustration.webp" class="figure-img img-fluid rounded w-75 sliding-image" alt="...">
+  <figcaption class="figure-caption sliding-image">Illustration</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="images/Product Design.webp" class="figure-img img-fluid rounded w-75 sliding-image" alt="...">
+  <figcaption class="figure-caption sliding-image">Product Design</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="images/typography.webp" class="figure-img img-fluid rounded w-75 sliding-image" alt="...">
+  <figcaption class="figure-caption sliding-image">Typography</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="images/Branding.webp" class="figure-img img-fluid rounded w-75 sliding-image" alt="...">
+  <figcaption class="figure-caption sliding-image">Branding</figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="images/print.webp" class="figure-img img-fluid rounded w-75 sliding-image" alt="...">
+  <figcaption class="figure-caption sliding-image">Print</figcaption>
+</figure>
+</div>
+
+<div class="d-flex justify-content-between mb-5">
+  <div class="">
+    <img class="w-5" src="images/5953b9ca-ff2e-4734-a71f-c0f23e019c93.svg" alt="" width="60px">
+  </div>
+
+  <div style="display: flex; gap: 20px;">
+    <a class="text-dark text-decoration-none" href="">For Designer</a>
+    <a class="text-dark text-decoration-none" href="">Hire Talent</a>
+    <a class="text-dark text-decoration-none" href="">Inspirtion</a>
+    <a class="text-dark text-decoration-none" href="">Advertising</a>
+    <a class="text-dark text-decoration-none" href="">Blog</a>
+    <a class="text-dark text-decoration-none" href="">About</a>
+    <a class="text-dark text-decoration-none" href="">Careers</a>
+    <a class="text-dark text-decoration-none" href="">Support</a>
+  </div>
+
+  <div>
+    <img src="icons/x.svg" alt="" width="20px">
+    <img src="icons/facebook.svg" alt="" width="20px">
+    <img src="icons/instagram.svg" alt="" width="20px">
+    <img src="icons/pinterest.svg" alt="" width="20px">
+  </div>
+</div>
+
+
+
+<div class="d-flex justify-content-between">
+  <div style="display: flex; gap: 20px;">
+    <a class="text-dark text-decoration-none" href="">© 2025 Dribbble</a>
+    <a class="text-dark text-decoration-none" href="">Terms</a>
+    <a class="text-dark text-decoration-none" href="">Privacy</a>
+    <a class="text-dark text-decoration-none" href="">cookies</a>
+  </div>
+
+  <div style="display: flex; gap: 20px;">
+    <a class="text-dark text-decoration-none" href="">Job</a>
+    <a class="text-dark text-decoration-none" href="">Designers</a>
+    <a class="text-dark text-decoration-none" href="">Freelancers</a>
+    <a class="text-dark text-decoration-none" href="">Tags</a>
+    <a class="text-dark text-decoration-none" href="">Places</a>
+    <a class="text-dark text-decoration-none" href="">Resources</a>
+    
+  </div>
+  </div>
+
+  <input type="radio" name="cancel" id="cancel" class="d-none">
+  <div class="ads w-100 fixed-bottom bg-black d-flex text-light justify-content-center p-2">
+    <p class="my-auto"> New clients get $100 off their first payment of $1,000+ to a designer on Dribbble with code HELLO100 🎉</p>
+    <p class="btn text-black bg-white px-2 my-auto rounded-pill">Term apply</p>
+    <label for="cancel" class=" rounded-circle  ms-auto bg-dark-subtle text-white my-auto text-center  " style="width: 30px; height: 30px; align-content: center; cursor: pointer;">x</label>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>
